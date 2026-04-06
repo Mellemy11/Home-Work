@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checked Property</title>
+    <style>
+      body {
+        justify-content: center;
+        margin-left: 500px;
+        margin-top: 20px;
+      }
+      .container {
+      }
+      .bod {
+        background-color: rgb(138, 138, 223);
+        border: 2px solid white;
+        width: 300px;
+        height: 530px;
+        padding: 10px;
+        border-radius: 8px;
+      }
+      p {
+        color: clack;
+        font-size: 16px;
+        border: 1px solid rgb(78, 76, 76);
+        border-radius: 8px;
+        height: 30px;
+        width: 260px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+      }
+      .para {
+        margin-top: 40px;
+        margin-left: 20px;
+      }
+      input,
+      label,
+      button,
+      h1,
+      h2 {
+        margin-left: 20px;
+      }
+      button {
+        margin-top: 20px;
+        background-color: blue;
+        color: white;
+        cursor: pointer;
+        border: none;
+        border-radius: 6px;
+        width: 150px;
+        height: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bod">
+      <h1>Checked Property</h1>
+      <h2>Subcription</h2>
+      <input type="checkbox" id="sub" />
+      <label for="">Subscribe</label>
+
+      <div class="container">
+        <h2>Payment Method</h2>
+        <input type="radio" name="payment" id="visa" />
+        <label for="">Visa</label> <br /><br />
+
+        <input type="radio" name="payment" id="mastercard" />
+        <label for="">Mastercard</label><br /><br />
+
+        <input type="radio" name="payment" id="PayPal" />
+        <label for="">PayPal</label><br /><br />
+
+        <button id="btn">Submit</button>
+        <div class="para">
+          <p id="SubP"></p>
+          <p id="PayP"></p>
+        </div>
+      </div>
+    </div>
+    <script>
+      const sub = document.getElementById("sub");
+      const visa = document.getElementById("visa");
+      const mastercard = document.getElementById("mastercard");
+      const PayPal = document.getElementById("PayPal");
+      const btn = document.getElementById("btn");
+      const SubP = document.getElementById("SubP");
+      const PayP = document.getElementById("PayP");
+
+        btn.addEventListener("click", function () {
+            if (sub.checked) {
+            SubP.textContent = "You are subscribed.";
+            } else {
+            SubP.textContent = "You are not subscribed.";
+            }
+    
+            if (visa.checked) {
+            PayP.textContent = "Payment method: Visa";
+            } else if (mastercard.checked) {
+            PayP.textContent = "Payment method: Mastercard";
+            } else if (PayPal.checked) {
+            PayP.textContent = "Payment method: PayPal";
+            } else {
+            PayP.textContent = "No payment method selected.";
+            }
+
+            
+        });
+    </script>
+  </body>
+</html>
